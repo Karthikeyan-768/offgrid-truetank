@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.db
+
+# ESP32 files, remove these lines later to add them
+main.py
+page.h
+page.html
+make_page.py
+make_page_mp.py
+fake_esp32.py
