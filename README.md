@@ -1,107 +1,75 @@
-
-
 # True Tank · Team OffGrid
-
-**Live website:** [https://karthiiii.pythonanywhere.com/](https://karthiiii.pythonanywhere.com/)
 
 True Tank is a prototype fuel-quality screening project developed by Team OffGrid. It uses an ESP32-based system with an NE555 oscillator circuit and a DS18B20 temperature sensor to explore how changes in a probe's electrical properties affect oscillator frequency.
 
-The dashboard displays frequency, temperature, and an experimental status estimate. **This is an educational prototype, not a certified fuel-quality test. Its classifications have not been validated for real-world fuel safety or purity.**
+The ESP32 hosts its own dashboard over Wi-Fi, so it works completely offline. No internet, hosting or server is needed.
+
+> This is an educational prototype, not a certified fuel-quality test. Its classifications have not been validated for real-world fuel safety or purity.
 
 ## Dashboard preview
 
 [View the dashboard screenshot](https://github.com/Karthikeyan-768/offgrid-truetank/blob/main/screenshots/dashboard.png)
 
-[Open the image directly](https://github.com/Karthikeyan-768/offgrid-truetank/raw/main/screenshots/dashboard.png)
-
 ## Features
 
-- Live frequency gauge and dashboard display
-- Temperature display
+- Live frequency display
+- Temperature display (DS18B20)
 - Experimental status classification
-- Frequency chart and recent readings
-- CSV export for dashboard readings
-- Browser-based demo mode with simulated readings
-- ESP32 local Wi-Fi dashboard
-- Phone and laptop browser support
+- Local Wi-Fi dashboard hosted by the ESP32
+- Works on phone and laptop browsers
+- Runs fully offline
 
 ## Project status
 
 | Component | Status |
 |---|---|
-| Flask website | Deployed on PythonAnywhere |
-| Dashboard and demo mode | Available |
 | ESP32 firmware | In development and testing |
+| ESP32 local dashboard | Available |
 | NE555 probe circuit | Prototype |
-| DS18B20 temperature sensor | Planned/integration testing |
+| DS18B20 temperature sensor | Planned / integration testing |
 | Real-world calibration | Not completed |
 
 The reference values and classification thresholds are experimental placeholders. They must not be treated as proof that a fuel sample is safe or suitable for use.
 
-## Hosted website
+## How to use
 
-Visit:
+1. Open `firmware/TrueTank/TrueTank.ino` in the Arduino IDE.
+2. Select the board **ESP32 Dev Module** (or your actual board) and upload the sketch.
+3. Power the ESP32.
+4. On your phone or laptop, connect to the Wi-Fi network **YOUR_ESP32_WIFI_NAME**.
+5. Open **http://192.168.4.1** in a browser. Use `http://`, not `https://`.
+6. The dashboard shows the live readings.
 
-**[https://karthiiii.pythonanywhere.com/](https://karthiiii.pythonanywhere.com/)**
-
-Use the website's demo mode to explore the dashboard with simulated readings. The hosted website currently demonstrates the web application; it does not directly connect to the ESP32's local Wi-Fi dashboard.
-
-## ESP32 local dashboard
-
-The ESP32 firmware is located at:
-
-`firmware/TrueTank/TrueTank.ino`
-
-The intended local dashboard address is:
-
-`http://192.168.4.1`
-
-The ESP32 creates its own Wi-Fi access point, allowing a nearby phone or laptop to open the device dashboard without using the hosted website.
-
-Only test the prototype under appropriate teacher supervision, using an approved non-hazardous demonstration setup. Do not handle fuel or unknown liquids as part of unsupervised testing.
+If your phone says "no internet" on this network, choose to stay connected, and turn off mobile data if the page does not load.
 
 ## Arduino IDE requirements
 
-**Board:** ESP32 Dev Module (if this matches your actual board)
+- Board package: ESP32 by Espressif
+- Libraries:
+  - LiquidCrystal_I2C
+  - OneWire
+  - DallasTemperature
 
-**Libraries:**
-- LiquidCrystal_I2C
-- OneWire
-- DallasTemperature
+The Wi-Fi and web-server libraries come with the ESP32 board package.
 
-The ESP32 Arduino board package also provides the Wi-Fi and web-server libraries used by the sketch.
+## Safety
 
-## Python requirements
-
-Install the Python dependencies with:
-
-```bash
-pip install -r requirements.txt
-```
-
-The current Python dependency list includes Flask.
+Only test the prototype under appropriate teacher supervision, using an approved non-hazardous demonstration setup. Do not handle fuel or unknown liquids as part of unsupervised testing.
 
 ## Repository structure
 
-```text
+```
 offgrid-truetank/
 ├── firmware/
 │   └── TrueTank/
 │       └── TrueTank.ino
-├── static/
-│   ├── app.js
-│   └── style.css
-├── templates/
-│   └── index.html
-├── app.py
-├── requirements.txt
-├── README.md
-└── ...
+├── screenshots/
+│   └── dashboard.png
+└── README.md
 ```
 
 ## Team
 
-**Team OffGrid**
+Team OffGrid
 
-Project: **True Tank**
-
+Project: True Tank
