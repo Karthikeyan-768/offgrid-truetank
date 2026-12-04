@@ -1,6 +1,6 @@
 # True Tank · Team OffGrid
 
-True Tank is a prototype fuel-quality screening project developed by Team OffGrid. It uses an ESP32-based system with an NE555 oscillator circuit and a DS18B20 temperature sensor to explore how changes in a probe's electrical properties affect oscillator frequency.
+True Tank is a prototype fuel-quality screening project developed by Team OffGrid during the 24 hour hackathon "Clash of Commits". It uses an ESP32-based system with an NE555 oscillator circuit and a DS18B20 temperature sensor to explore how changes in a probe's electrical properties affect oscillator frequency.
 
 The ESP32 hosts its own dashboard over Wi-Fi, so it works completely offline. No internet, hosting or server is needed.
 
@@ -16,8 +16,8 @@ The ESP32 hosts its own dashboard over Wi-Fi, so it works completely offline. No
 - Temperature display (DS18B20)
 - Experimental status classification
 - Local Wi-Fi dashboard hosted by the ESP32
-- Works on phone and laptop browsers
-- Runs fully offline
+- Works on phone browsers
+- Runs with the help of ESP-32's IP
 
 ## Project status
 
@@ -38,7 +38,8 @@ The reference values and classification thresholds are experimental placeholders
 3. Power the ESP32.
 4. On your phone or laptop, connect to the Wi-Fi network **YOUR_ESP32_WIFI_NAME**.
 5. Open **http://192.168.4.1** in a browser. Use `http://`, not `https://`.
-6. The dashboard shows the live readings.
+6. Connect the ESP-32's Wifi using its respective password.
+7. The dashboard shows the live readings.
 
 If your phone says "no internet" on this network, choose to stay connected, and turn off mobile data if the page does not load.
 
