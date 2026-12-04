@@ -1,6 +1,6 @@
 # True Tank · Team OffGrid
 
-**Live demo: https://YOURPYTHONANYWHEREUSERNAME.pythonanywhere.com**
+**Live demo: https://truetank.pythonanywhere.com/**
 (open it and tap **Try demo mode**, no device needed)
 
 A live dashboard for a low-cost fuel quality screening device. A probe dipped
