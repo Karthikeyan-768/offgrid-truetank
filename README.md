@@ -1,43 +1,107 @@
+
+
 # True Tank · Team OffGrid
 
-**Live demo: https://YOURPYTHONANYWHEREUSERNAME.pythonanywhere.com**
-(open it and tap **Try demo mode**, no device needed)
+**Live website:** [https://karthiiii.pythonanywhere.com/](https://karthiiii.pythonanywhere.com/)
 
-A live dashboard for a low-cost fuel quality screening device. A probe dipped
-in fuel changes an NE555 oscillator's frequency, because petrol, ethanol and
-water have different permittivity. The dashboard shows that frequency and the
-temperature, a verdict (normal petrol, ethanol blend or water detected) and a
-live chart. It is a screening aid, not a certified test.
+True Tank is a prototype fuel-quality screening project developed by Team OffGrid. It uses an ESP32-based system with an NE555 oscillator circuit and a DS18B20 temperature sensor to explore how changes in a probe's electrical properties affect oscillator frequency.
 
-![Dashboard](screenshots/dashboard.png)
+The dashboard displays frequency, temperature, and an experimental status estimate. **This is an educational prototype, not a certified fuel-quality test. Its classifications have not been validated for real-world fuel safety or purity.**
+
+## Dashboard preview
+
+[View the dashboard screenshot](https://github.com/Karthikeyan-768/offgrid-truetank/blob/main/screenshots/dashboard.png)
+
+[Open the image directly](https://github.com/Karthikeyan-768/offgrid-truetank/raw/main/screenshots/dashboard.png)
 
 ## Features
-- Live gauge, tank animation, verdict card and frequency chart
-- Connect to the device by IP address, with no internet needed
-- Demo mode with simulated data, clearly labelled as simulated
-- Recent readings table with CSV download
-- Works on phones and laptops
 
-## Status
-- Website: working
-- Hardware prototype (ESP32, NE555 probe, DS18B20, LCD): in progress
-- The reference frequencies in `static/app.js` are placeholders until
-  calibrated with real air, petrol, E20 and water readings
+- Live frequency gauge and dashboard display
+- Temperature display
+- Experimental status classification
+- Frequency chart and recent readings
+- CSV export for dashboard readings
+- Browser-based demo mode with simulated readings
+- ESP32 local Wi-Fi dashboard
+- Phone and laptop browser support
+
+## Project status
+
+| Component | Status |
+|---|---|
+| Flask website | Deployed on PythonAnywhere |
+| Dashboard and demo mode | Available |
+| ESP32 firmware | In development and testing |
+| NE555 probe circuit | Prototype |
+| DS18B20 temperature sensor | Planned/integration testing |
+| Real-world calibration | Not completed |
+
+The reference values and classification thresholds are experimental placeholders. They must not be treated as proof that a fuel sample is safe or suitable for use.
+
+## Hosted website
+
+Visit:
+
+**[https://karthiiii.pythonanywhere.com/](https://karthiiii.pythonanywhere.com/)**
+
+Use the website's demo mode to explore the dashboard with simulated readings. The hosted website currently demonstrates the web application; it does not directly connect to the ESP32's local Wi-Fi dashboard.
+
+## ESP32 local dashboard
+
+The ESP32 firmware is located at:
+
+`firmware/TrueTank/TrueTank.ino`
+
+The intended local dashboard address is:
+
+`http://192.168.4.1`
+
+The ESP32 creates its own Wi-Fi access point, allowing a nearby phone or laptop to open the device dashboard without using the hosted website.
+
+Only test the prototype under appropriate teacher supervision, using an approved non-hazardous demonstration setup. Do not handle fuel or unknown liquids as part of unsupervised testing.
+
+## Arduino IDE requirements
+
+**Board:** ESP32 Dev Module (if this matches your actual board)
+
+**Libraries:**
+- LiquidCrystal_I2C
+- OneWire
+- DallasTemperature
+
+The ESP32 Arduino board package also provides the Wi-Fi and web-server libraries used by the sketch.
+
+## Python requirements
+
+Install the Python dependencies with:
+
+```bash
+pip install -r requirements.txt
+```
+
+The current Python dependency list includes Flask.
+
+## Repository structure
+
+```text
+offgrid-truetank/
+├── firmware/
+│   └── TrueTank/
+│       └── TrueTank.ino
+├── static/
+│   ├── app.js
+│   └── style.css
+├── templates/
+│   └── index.html
+├── app.py
+├── requirements.txt
+├── README.md
+└── ...
+```
 
 ## Team
-OffGrid## Use it with the device (no internet needed)
-1. Power the ESP32.
-2. On a phone or laptop, join the Wi-Fi **TrueTank_v2**.
-3. Open **http://192.168.4.1** in the browser (type the `http://`).
-4. Keep the probe dry in air, press **Set Air Baseline**, then dip samples.
 
-If the phone says "No internet, stay connected?", tap **Stay connected**
-and turn off mobile data.
+**Team OffGrid**
 
-## Hosted demo
-https://TrueTank.pythonanywhere.com, then switch on **Demo Simulation Mode**.
-The hosted page uses simulated data only.
+Project: **True Tank**
 
-## Firmware
-Arduino sketch in `firmware/TrueTank/`. Libraries: LiquidCrystal_I2C,
-OneWire, DallasTemperature. Board: ESP32 Dev Module.
