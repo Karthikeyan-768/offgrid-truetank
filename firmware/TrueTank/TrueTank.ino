@@ -121,7 +121,7 @@ tbody tr:first-child{animation:slin .4s var(--e)}
 footer{max-width:1180px;margin:0 auto;padding:16px 16px 30px;color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;transition:transform .4s var(--e),opacity .3s;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0);opacity:1}
-@media(prefers-reduced-motion:reduce){,:before,*:after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
