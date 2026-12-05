@@ -26,6 +26,18 @@ The design follows from that user:
 - It adapts its advice to the result: for an ethanol blend it tells the user to check
   that the vehicle supports E20, and for water it tells them not to use the fuel.
 
+## How True Tank meets the challenge
+The brief did not provide a list of verticals, so we defined our own persona: a
+driver or fuel-station attendant in an area with weak or no internet who needs a
+quick warning before fuel goes into a tank.
+
+| Challenge expectation | How True Tank addresses it |
+|---|---|
+| Smart, dynamic assistant | The dashboard updates twice a second and turns raw sensor numbers into a verdict and a plain instruction, rather than only showing data. |
+| Logical decisions from context | The verdict depends on the drop from the air baseline measured in the user's own conditions. The advice changes with the result: no liquid on the probe, clean petrol, ethanol blend (check that the vehicle supports E20), or water (do not use the fuel). |
+| Practical, real-world usability | It works offline from the device's own Wi-Fi, runs in any phone browser, shows a one-word verdict in large text, and keeps the LCD as a fallback when no phone is available. |
+| Clean, maintainable code | The classification thresholds live in a single function (`classifyByDrop`), and the settings that control timing and filtering are named in one place at the top of the sketch.
+
 ## What it does
 - Measures the NE555 output frequency and the fuel temperature (DS18B20).
 - Compares the frequency with an air baseline and classifies the sample.
