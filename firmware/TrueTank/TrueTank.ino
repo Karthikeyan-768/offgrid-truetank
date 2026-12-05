@@ -394,10 +394,10 @@ uint32_t readStableFreqHz() {
 }
 
 String classifyByDrop(float dropHz) {
-  if (dropHz < 800)   return "Air / Dry";
-  if (dropHz < 4500)  return "Pure Petrol";
-  if (dropHz < 12000) return "E20 Blend";
-  return "Water Detected";
+  if (dropHz < 1600) return "Air / Dry";
+if (dropHz < 4400) return "Pure Petrol";
+if (dropHz < 5900) return "E20 Blend";
+return "Water Detected";
 }
 
 void handleRoot() {
